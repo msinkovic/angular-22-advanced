@@ -1,11 +1,16 @@
-import {Component, input, output} from '@angular/core';
-import {Task} from '../../models/task';
+import {
+  Component,
+  input,
+  output,
+  ChangeDetectionStrategy,
+} from "@angular/core";
+import { Task } from "../../models/task";
 
 @Component({
-  selector: 'app-task-card',
+  selector: "app-task-card",
   imports: [],
-  templateUrl: './task-card.html',
-  styleUrl: './task-card.css',
+  templateUrl: "./task-card.html",
+  styleUrl: "./task-card.css",
 })
 export class TaskCard {
   task = input.required<Task>();

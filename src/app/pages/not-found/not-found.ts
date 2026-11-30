@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 
 @Component({
-  selector: 'app-not-found',
+  selector: "app-not-found",
   imports: [],
-  templateUrl: './not-found.html',
-  styleUrl: './not-found.css',
+  templateUrl: "./not-found.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: "./not-found.css",
 })
 export class NotFound {}

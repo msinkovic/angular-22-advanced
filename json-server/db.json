@@ -3,7 +3,7 @@
     {
       "id": "1",
       "title": "Dizajn prototipa",
-      "status": "done"
+      "status": "pending"
     },
     {
       "id": "2",
@@ -23,7 +23,7 @@
     },
     {
       "title": "novi",
-      "status": "in-progress",
+      "status": "done",
       "assigneeId": 1,
       "dueDate": "2026-05-23",
       "assignee": "Nepoznato",
@@ -31,14 +31,14 @@
     },
     {
       "title": "asda",
-      "status": "done",
+      "status": "pending",
       "assignee": "Nepoznato",
       "dueDate": "2026-05-09",
       "id": "tgi3otj2YrY"
     },
     {
       "title": "asdasd",
-      "status": "in-progress",
+      "status": "done",
       "assignee": "Nepoznato",
       "dueDate": null,
       "tags": [
@@ -72,7 +72,7 @@
     },
     {
       "title": "sadsda",
-      "status": "done",
+      "status": "pending",
       "assignee": "Nepoznato",
       "dueDate": "2026-05-30",
       "tags": [],

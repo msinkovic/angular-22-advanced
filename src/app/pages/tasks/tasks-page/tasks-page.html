@@ -20,10 +20,14 @@
   <p>Zavrseno: {{ stats().done }}</p>
 </div>
 
-<app-task-list
-  [tasks]="sortedTasks()"
-  (statusToggled)="toggleStatus($event)"
-  (editClicked)="onEdit($event)"
-  (deleteClicked)="onDelete($event)"
-  (detailsClicked)="onDetails($event)"
-></app-task-list>
+@if (searchLoading()) {
+    <p>Pretraživanje…</p>
+} @else {
+    <app-task-list
+      [tasks]="sortedTasks()"
+      (statusToggled)="toggleStatus($event)"
+      (editClicked)="onEdit($event)"
+      (deleteClicked)="onDelete($event)"
+      (detailsClicked)="onDetails($event)"
+    ></app-task-list>
+}

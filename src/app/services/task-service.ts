@@ -1,8 +1,9 @@
 import {inject, Injectable, signal} from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {API_URL} from '../app.config';
 import {Task} from '../models/task';
 import {UserService} from './user-service';
+import {Observable} from "rxjs";
 
 @Injectable({
   providedIn: 'root',
@@ -59,6 +60,11 @@ export class TaskService {
       error: err => this.error.set('Greska kod brisanja'),
       complete: () => this.loading.set(false)
     })
+  }
+
+  search(query: string): Observable<Task[]> {
+    const params = new HttpParams().set("title:contains", query);
+    return this.http.get<Task[]>(this.baseUrl, { params });
   }
 
 }

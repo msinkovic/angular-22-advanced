@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 
 @Component({
-  selector: 'app-settings',
+  selector: "app-settings",
   imports: [],
-  templateUrl: './settings.html',
-  styleUrl: './settings.css',
+  templateUrl: "./settings.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
+  styleUrl: "./settings.css",
 })
 export class Settings {}
