@@ -1,0 +1,26 @@
+import {Component, inject, signal} from '@angular/core';
+import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
+import {UserService} from './services/user-service';
+import {APP_VERSION} from './app.config';
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  readonly userService = inject(UserService);
+  readonly version = inject(APP_VERSION);
+
+  loginName = signal('');
+
+  onLogin() {
+    const name = this.loginName().trim();
+    if (!name) {
+      return;
+    }
+    this.userService.login(name);
+    this.loginName.set('');
+  }
+}

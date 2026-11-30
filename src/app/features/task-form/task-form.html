@@ -1,0 +1,47 @@
+<form [formGroup]="form" (ngSubmit)="addTask()">
+
+  <input formControlName="title" type="text" placeholder="Novi zadatak..."/>
+  @if (form.get('title')?.invalid && form.get('title')?.touched) {
+    @if (form.get('title')?.errors?.['required']) {
+      <span class="error">Polje je obavezno</span>
+    }
+    @if (form.get('title')?.errors?.['minlength']) {
+      <span class="error">Minimalna duljina je 3 znaka</span>
+    }
+  }
+
+  <select formControlName="status">
+    <option value="pending">Na cekanju</option>
+    <option value="in-progress">U tijeku</option>
+    <option value="done">Zavrseno</option>
+  </select>
+
+  <input formControlName="assignee" type="text" placeholder="Ime izvrsitelja">
+
+  <input formControlName="dueDate" type="date">
+  @if (form.get('dueDate')?.invalid && form.get('dueDate')?.touched) {
+    @if (form.get('dueDate')?.errors?.['doneMeansDateRequired']) {
+      <span class="error">Polje je obavezno</span>
+    }
+    @if (form.get('dueDate')?.errors?.['futureDate'])  {
+      <span class="error">Datum mora biti u budućnosti.</span>
+    }
+  }
+
+  <div class="field">
+    <div formArrayName="tags">
+      @for (ctrl of tags.controls; track $index) {
+        <div>
+          <input [formControlName]="$index" placeholder="Tag..." />
+          <button type="button" (click)="removeTag($index)">×</button>
+          @if (tags.at($index).hasError('minlength') && tags.at($index).touched) {
+            <span class="error">Min. 2 znaka</span>
+          }
+        </div>
+      }
+    </div>
+    <button type="button" (click)="addTag()">+ Dodaj tag</button>
+  </div>
+
+  <button type="submit" [disabled]="form.invalid">{{ submitLabel() }}</button>
+</form>

@@ -1,0 +1,36 @@
+@if (task()) {
+  <h2>{{ task()!.title }}</h2>
+
+  <div class="card">
+    <div class="row">
+      <span class="label">ID</span>
+      <span class="value">{{ task()!.id }}</span>
+    </div>
+    <div class="row">
+      <span class="label">Status</span>
+      <span class="badge" [class]="task()!.status">{{ task()!.status }}</span>
+    </div>
+    <div class="row">
+      <span class="label">Izvrsitelj</span>
+      <span class="value">{{ task()!.assignee ?? '—' }}</span>
+    </div>
+    <div class="row">
+      <span class="label">Rok</span>
+      <span class="value">{{ task()!.dueDate ?? '—' }}</span>
+    </div>
+    @if (task()!.tags?.length) {
+      <div class="row">
+        <span class="label">Tagovi</span>
+        <div class="tags">
+          @for (tag of task()!.tags!; track tag) {
+            <span class="tag">{{ tag }}</span>
+          }
+        </div>
+      </div>
+    }
+  </div>
+} @else {
+  <p>Zadatak nije pronađen.</p>
+}
+
+<a routerLink="/tasks">← Natrag na listu</a>

@@ -1,0 +1,15 @@
+<h2>Uredi zadatak</h2>
+
+@if (task()) {
+  <app-task-form
+    [initialValue]="task()"
+    [submitLabel]="'Spremi promjene'"
+    (createTask)="onSave($event)"
+  ></app-task-form>
+} @else {
+  <p>Zadatak nije pronađen.</p>
+}
+
+<div class="actions">
+  <button type="button" class="secondary" (click)="onCancel()">Odustani</button>
+</div>

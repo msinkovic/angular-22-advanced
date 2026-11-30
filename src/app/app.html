@@ -1,0 +1,28 @@
+<header>
+  @if (userService.currentUser()) {
+    <span>Korisnik: {{ userService.currentUser()!.name }}</span>
+    <button (click)="userService.logout()">Odjava</button>
+  } @else {
+    <p>Gost</p>
+    <input
+      type="text"
+      [value]="loginName()"
+      (input)="loginName.set($any($event.target).value)"
+      (keyup.enter)="onLogin()"
+      placeholder="Ime korisnika..."
+    />
+    <button (click)="onLogin()" [disabled]="!loginName().trim()">Prijava</button>
+  }
+</header>
+
+<main>
+  <nav>
+    <a routerLink="/tasks" routerLinkActive="active">Zadaci</a>
+    <a routerLink="/settings" routerLinkActive="active">Postavke</a>
+  </nav>
+  <router-outlet></router-outlet>
+</main>
+
+<footer>
+  v{{version}}
+</footer>

@@ -1,0 +1,19 @@
+<input
+  type="search"
+  [value]="searchInput()"
+  (input)="onSearchInput($event)"
+  placeholder="Pretrazi zadatke"
+/>
+
+<div>
+  <button [class.active]="selectedStatus() === 'all'" (click)="statusChanged.emit('all')">Svi</button>
+  <button [class.active]="selectedStatus() === 'pending'" (click)="statusChanged.emit('pending')">Na cekanju</button>
+  <button [class.active]="selectedStatus() === 'in-progress'" (click)="statusChanged.emit('in-progress')">U tijeku</button>
+  <button [class.active]="selectedStatus() === 'done'" (click)="statusChanged.emit('done')">Zavrseni</button>
+</div>
+
+<div>
+  <button (click)="toggleSortDirection()">
+    Sortiraj {{ sortDirection() === 'asc' ? '↑ A–Z' : '↓ Z–A' }}
+  </button>
+</div>

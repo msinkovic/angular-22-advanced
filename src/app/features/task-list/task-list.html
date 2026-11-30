@@ -1,0 +1,13 @@
+@if(!tasks().length) {
+  <p>Nema Zadataka</p>
+} @else {
+  @for (task of tasks(); track task.id) {
+    <app-task-card
+      [task]="task"
+      (statusToggled)="statusToggled.emit($event)"
+      (editClicked)="editClicked.emit($event)"
+      (deleteClicked)="deleteClicked.emit($event)"
+      (detailsClicked)="detailsClicked.emit($event)"
+    ></app-task-card>
+  }
+}

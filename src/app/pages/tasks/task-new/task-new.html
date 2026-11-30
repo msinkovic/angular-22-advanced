@@ -1,0 +1,10 @@
+<h2>Novi zadatak</h2>
+
+<app-task-form
+  [submitLabel]="'Spremi'"
+  (createTask)="onSave($event)"
+></app-task-form>
+
+<div class="actions">
+  <button type="button" class="secondary" (click)="onCancel()">Odustani</button>
+</div>

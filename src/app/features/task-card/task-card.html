@@ -1,0 +1,7 @@
+<div [class]="task().status">
+  <span>{{ task().title }}</span>
+  <button class="status-btn" (click)="statusToggled.emit(task().id)">{{ task().status }}</button>
+  <button class="details-btn" (click)="detailsClicked.emit(task().id)">Detalji</button>
+  <button class="edit-btn" (click)="editClicked.emit(task().id)">Uredi</button>
+  <button class="delete-btn" (click)="deleteClicked.emit(task().id)">Obriši</button>
+</div>

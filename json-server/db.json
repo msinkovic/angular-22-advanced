@@ -1,0 +1,83 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Dizajn prototipa",
+      "status": "done"
+    },
+    {
+      "id": "2",
+      "title": "implementacija API-ja",
+      "status": "in-progress"
+    },
+    {
+      "id": "3",
+      "title": "Pisanje testova",
+      "status": "pending"
+    },
+    {
+      "title": "asdasd",
+      "status": "pending",
+      "assignee": "Nepoznato",
+      "id": "h3CVqeSzWWQ"
+    },
+    {
+      "title": "novi",
+      "status": "in-progress",
+      "assigneeId": 1,
+      "dueDate": "2026-05-23",
+      "assignee": "Nepoznato",
+      "id": "pOwHB3kX6ZY"
+    },
+    {
+      "title": "asda",
+      "status": "done",
+      "assignee": "Nepoznato",
+      "dueDate": "2026-05-09",
+      "id": "tgi3otj2YrY"
+    },
+    {
+      "title": "asdasd",
+      "status": "in-progress",
+      "assignee": "Nepoznato",
+      "dueDate": null,
+      "tags": [
+        "123",
+        "asdasd",
+        "asdasd"
+      ],
+      "id": "jV7t1hBxsCs"
+    },
+    {
+      "title": "Zadatak",
+      "status": "pending",
+      "assignee": "Nepoznato",
+      "dueDate": "2026-05-21",
+      "tags": [
+        "weew",
+        "dsada"
+      ],
+      "id": "6sxU4hOSiEA"
+    },
+    {
+      "title": "task",
+      "status": "in-progress",
+      "assignee": "Nepoznato",
+      "dueDate": null,
+      "tags": [
+        "asdasd",
+        "dad"
+      ],
+      "id": "JQQO-p6mPoo"
+    },
+    {
+      "title": "sadsda",
+      "status": "done",
+      "assignee": "Nepoznato",
+      "dueDate": "2026-05-30",
+      "tags": [],
+      "id": "XBhbLL8sEd0"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
