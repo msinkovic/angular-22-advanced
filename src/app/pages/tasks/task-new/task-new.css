@@ -1,17 +1,118 @@
 :host {
+  display: block;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+form {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
+  height: auto;
 }
 
-h2 {
-  font-size: 20px;
-  font-weight: 700;
+input {
+  width: 100%;
+}
+
+select,
+input[type="date"] {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-family: inherit;
   color: var(--color-text);
-  letter-spacing: -0.2px;
+  background: var(--color-surface);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  width: 100%;
 }
 
-.actions {
+select:focus,
+input[type="date"]:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.error {
+  font-size: 12px;
+  color: #ef4444;
+  margin-top: -6px;
+}
+
+.field {
   display: flex;
+  flex-direction: column;
   gap: 8px;
+  padding: 12px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.field > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field > div > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.field > div > div input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+
+.field > div > div .error {
+  width: 100%;
+  margin-top: -2px;
+}
+
+.field > div > div button {
+  height: 38px;
+  width: 38px;
+  padding: 0;
+  flex-shrink: 0;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.field > div > div button:hover:not(:disabled) {
+  background: #fef2f2;
+  color: #ef4444;
+  border-color: #fca5a5;
+}
+
+.field > button {
+  align-self: flex-start;
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px dashed var(--color-border);
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.field > button:hover:not(:disabled) {
+  background: var(--color-bg);
+  border-color: var(--color-primary);
+}
+
+button[type="submit"] {
+  align-self: stretch;
+  margin-top: 4px;
 }

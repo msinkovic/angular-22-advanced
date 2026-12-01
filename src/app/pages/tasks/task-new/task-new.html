@@ -1,10 +1,38 @@
 <h2>Novi zadatak</h2>
 
-<app-task-form
-  [submitLabel]="'Spremi'"
-  (createTask)="onSave($event)"
-></app-task-form>
+<form [formRoot]="taskForm">
+    <input class="field" [formField]="taskForm.title" placeholder="Naslov" />
+    @if (taskForm.title().pending()) {
+        <span>Provjera...</span>
+    }
+    @for (error of taskForm.title().errors(); track $index) {
+        @if (taskForm.title().touched()) {
+            <span class="error">{{ error.message }}</span>
+        }
+    }
 
-<div class="actions">
-  <button type="button" class="secondary" (click)="onCancel()">Odustani</button>
-</div>
+    <input class="field" [formField]="taskForm.assignee" placeholder="Izvršitelj" />
+
+    <select [formField]="taskForm.status">
+        <option value="pending">Na čekanju</option>
+        <option value="in-progress">U tijeku</option>
+        <option value="done">Završeno</option>
+    </select>
+
+    <input type="date" [formField]="taskForm.dueDate" />
+    @for (error of taskForm.dueDate().errors(); track $index) {
+        @if (taskForm.dueDate().touched()) {
+            <span class="error">{{ error.message }}</span>
+        }
+    }
+
+    @for (error of taskForm().errors(); track $index) {
+        <span class="error">{{ error.message }}</span>
+    }
+
+    <button type="submit" [disabled]="taskForm().submitting()">
+        {{ taskForm().submitting() ? "Spremanje..." : "Spremi" }}
+    </button>
+</form>
+
+<button type="button" class="secondary" (click)="onCancel()">Odustani</button>

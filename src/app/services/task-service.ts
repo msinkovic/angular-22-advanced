@@ -27,17 +27,11 @@ export class TaskService {
     })
   }
 
-  createTask(data: Partial<Task>): void {
-    this.loading.set(true);
-    this.error.set('null');
-
-    data.assignee = this.userService.currentUser()?.name ?? 'Nepoznato';
-
-    this.http.post<Task>(this.baseUrl, data).subscribe({
-      next: task => this.tasks.update(current => [...current, task]),
-      error: err => this.error.set('Greska kod kreiranja'),
-      complete: () => this.loading.set(false)
-    })
+  createTask(data: Partial<Task>): Observable<Task> {
+    data.assignee = data.assignee || (this.userService.currentUser()?.name ?? "Nepoznato");
+    return this.http.post<Task>(this.baseUrl, data).pipe(
+        tap((task) => this.tasks.update((cur) => [...cur, task])),
+    );
   }
 
   updateTask(id: string, data: Partial<Task>): Observable<Task> {
