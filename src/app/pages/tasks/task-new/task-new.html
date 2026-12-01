@@ -1,7 +1,8 @@
 <h2>Novi zadatak</h2>
 
 <form [formRoot]="taskForm">
-    <input class="field" [formField]="taskForm.title" placeholder="Naslov" />
+    <input class="field" [formField]="taskForm.title" placeholder="Naslov" appAutoFocus />
+
     @if (taskForm.title().pending()) {
         <span>Provjera...</span>
     }

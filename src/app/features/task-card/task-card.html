@@ -1,7 +1,17 @@
 <div [class]="task().status">
-  <span>{{ task().title }}</span>
-  <button class="status-btn" (click)="statusToggled.emit(task().id)">{{ task().status }}</button>
-  <button class="details-btn" (click)="detailsClicked.emit(task().id)">Detalji</button>
-  <button class="edit-btn" (click)="editClicked.emit(task().id)">Uredi</button>
-  <button class="delete-btn" (click)="deleteClicked.emit(task().id)">Obriši</button>
+    <span [title]="task().title">{{ task().title | truncate: 40 }}</span>
+    <button class="status-btn" (click)="statusToggled.emit(task().id)">
+        {{ task().status | statusLabel }}
+    </button>
+    <button class="details-btn" (click)="detailsClicked.emit(task().id)">Detalji</button>
+
+    <div class="actions-menu" appClickOutside (clickOutside)="menuOpen.set(false)">
+        <button class="edit-btn" (click)="menuOpen.set(!menuOpen())">Akcije ▾</button>
+        @if (menuOpen()) {
+            <div class="dropdown">
+                <button class="edit-btn" (click)="edit()">Uredi</button>
+                <button class="delete-btn" (click)="remove()">Obriši</button>
+            </div>
+        }
+    </div>
 </div>
