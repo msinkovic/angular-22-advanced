@@ -20,14 +20,24 @@
   <p>Zavrseno: {{ stats().done }}</p>
 </div>
 
-@if (searchLoading()) {
-    <p>Pretraživanje…</p>
+@if (tasksResource.error()) {
+    <p class="error">Greška pri dohvatu zadataka.</p>
+    <button (click)="tasksResource.reload()">Pokušaj ponovo</button>
 } @else {
+    @if (tasksResource.isLoading()) {
+        <p>Učitavanje…</p>
+    }
     <app-task-list
-      [tasks]="sortedTasks()"
-      (statusToggled)="toggleStatus($event)"
-      (editClicked)="onEdit($event)"
-      (deleteClicked)="onDelete($event)"
-      (detailsClicked)="onDetails($event)"
+            [tasks]="tasks()"
+            (statusToggled)="toggleStatus($event)"
+            (editClicked)="onEdit($event)"
+            (deleteClicked)="onDelete($event)"
+            (detailsClicked)="onDetails($event)"
     ></app-task-list>
+
+    <div class="pager">
+        <button (click)="page.set(page() - 1)" [disabled]="page() <= 1">‹</button>
+        <span>{{ page() }} / {{ pages() }}</span>
+        <button (click)="page.set(page() + 1)" [disabled]="page() >= pages()">›</button>
+    </div>
 }

@@ -16,6 +16,9 @@
 </header>
 
 <main>
+    @if (notification.message(); as msg) {
+        <p class="error" (click)="notification.clear()">{{ msg }}</p>
+    }
   <nav>
     <a routerLink="/tasks" routerLinkActive="active">Zadaci</a>
     <a routerLink="/settings" routerLinkActive="active">Postavke</a>

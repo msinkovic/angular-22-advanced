@@ -3,7 +3,7 @@
     {
       "id": "1",
       "title": "Dizajn prototipa",
-      "status": "pending"
+      "status": "in-progress"
     },
     {
       "id": "2",
@@ -13,7 +13,7 @@
     {
       "id": "3",
       "title": "Pisanje testova",
-      "status": "pending"
+      "status": "in-progress"
     },
     {
       "title": "asdasd",
@@ -23,7 +23,7 @@
     },
     {
       "title": "novi",
-      "status": "done",
+      "status": "in-progress",
       "assigneeId": 1,
       "dueDate": "2026-05-23",
       "assignee": "Nepoznato",
@@ -72,7 +72,7 @@
     },
     {
       "title": "sadsda",
-      "status": "pending",
+      "status": "in-progress",
       "assignee": "Nepoznato",
       "dueDate": "2026-05-30",
       "tags": [],

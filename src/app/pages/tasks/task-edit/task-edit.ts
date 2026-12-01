@@ -38,8 +38,9 @@ export class TaskEdit implements HasUnsavedChanges {
   onSave(data: Partial<Task>) {
     const id = this.task()?.id;
     if (id === undefined) return;
-    this.taskService.updateTask(id, data);
-    this.router.navigate(["/tasks"]);
+    this.taskService
+        .updateTask(id, data)
+        .subscribe(() => this.router.navigate(["/tasks"]));
   }
 
   onCancel() {

@@ -3,7 +3,7 @@ import {HttpClient, HttpParams} from '@angular/common/http';
 import {API_URL} from '../app.config';
 import {Task} from '../models/task';
 import {UserService} from './user-service';
-import {Observable} from "rxjs";
+import {Observable, tap} from "rxjs";
 
 @Injectable({
   providedIn: 'root',
@@ -40,28 +40,17 @@ export class TaskService {
     })
   }
 
-  updateTask(id: string, data: Partial<Task>): void {
-    this.loading.set(true);
-    this.error.set('null');
-    this.http.put<Task>(this.baseUrl + '/' + id, data).subscribe({
-      next: task => this.tasks.update(current =>
-        current.map(t => t.id === id ? { ...t, ...task } : t)
-      ),
-      error: err => this.error.set('Greska kod azuriranja'),
-      complete: () => this.loading.set(false)
-    })
+  updateTask(id: string, data: Partial<Task>): Observable<Task> {
+    return this.http.put<Task>(`${this.baseUrl}/${id}`, data).pipe(
+        tap((task) => this.tasks.update((cur) => cur.map((t) => (t.id === id ? task : t)))),
+    );
   }
 
-  deleteTask(id: string): void {
-    this.loading.set(true);
-    this.error.set('null');
-    this.http.delete<void>(this.baseUrl + '/' + id).subscribe({
-      next: () => this.tasks.update(current => current.filter(t=> t.id !== id)),
-      error: err => this.error.set('Greska kod brisanja'),
-      complete: () => this.loading.set(false)
-    })
+  deleteTask(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/${id}`).pipe(
+        tap(() => this.tasks.update((cur) => cur.filter((t) => t.id !== id))),
+    );
   }
-
   search(query: string): Observable<Task[]> {
     const params = new HttpParams().set("title:contains", query);
     return this.http.get<Task[]>(this.baseUrl, { params });

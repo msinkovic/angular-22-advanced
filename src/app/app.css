@@ -75,3 +75,9 @@ footer {
   font-size: 12px;
   color: var(--color-text-muted);
 }
+
+.error {
+  color: white;
+  background: red;
+  border: 1px solid black;
+}

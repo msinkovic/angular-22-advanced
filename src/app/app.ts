@@ -7,6 +7,7 @@ import {
 import { RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
 import { UserService } from "./services/user-service";
 import { APP_VERSION } from "./app.config";
+import {NotificationService} from "./services/notification";
 
 @Component({
   selector: "app-root",
@@ -17,6 +18,7 @@ import { APP_VERSION } from "./app.config";
 })
 export class App {
   readonly userService = inject(UserService);
+  readonly notification = inject(NotificationService);
   readonly version = inject(APP_VERSION);
 
   loginName = signal("");

@@ -4,7 +4,7 @@ import {
   inject,
   OnInit,
   signal,
-  ChangeDetectionStrategy,
+  ChangeDetectionStrategy, linkedSignal,
 } from "@angular/core";
 import { Router, RouterLink } from "@angular/router";
 import {Task, TaskStatus} from "../../../models/task";
@@ -13,6 +13,15 @@ import { TaskList } from "../../../features/task-list/task-list";
 import { TaskService } from "../../../services/task-service";
 import {catchError, debounceTime, distinctUntilChanged, map, of, startWith, Subject, switchMap, tap} from "rxjs";
 import {toSignal} from "@angular/core/rxjs-interop";
+import {API_URL} from "../../../app.config";
+import {httpResource} from "@angular/common/http";
+
+interface JsonServerPage<T> {
+  items: number;
+  pages: number;
+  data: T[];
+}
+
 
 @Component({
   selector: "app-tasks-page",
@@ -23,37 +32,36 @@ import {toSignal} from "@angular/core/rxjs-interop";
 export class TasksPage implements OnInit {
   readonly taskService = inject(TaskService);
   private readonly router = inject(Router);
+  private readonly apiUrl = inject(API_URL);
 
   searchInput = signal("");
   selectedStatus = signal<TaskStatus | "all">("all");
   sortDirection = signal<"asc" | "desc">("asc");
 
-  searchInput$ = new Subject<string>()
-
-  private searchState = toSignal(
-      this.searchInput$.pipe(
-          debounceTime(3000),
-          distinctUntilChanged(),
-          switchMap(q =>
-              !q.trim()
-                  ? of({ loading: false, results: null })
-                  : this.taskService.search(q).pipe(
-                      map(results => ({ loading: false, results })),
-                      startWith({ loading: true, results: null }),
-                      catchError(() => of({ loading: false, results: [] as Task[] })),
-                  )
-          ),
-      ),
-      { initialValue: { loading: false, results: null as Task[] | null } },
+  private readonly searchInput$ = new Subject<string>();
+  private readonly query = toSignal(
+      this.searchInput$.pipe(debounceTime(3000), distinctUntilChanged()),
+      { initialValue: "" },
   );
 
-  searchLoading = computed(() => this.searchState().loading);
-
-  filteredTasks = computed(() => {
-    const status = this.selectedStatus();
-    const source = this.searchState().results ?? this.taskService.tasks();
-    return source.filter(t => status === "all" || t.status === status);
+  page = linkedSignal({
+    source: () => [this.query(), this.selectedStatus(), this.sortDirection()],
+    computation: () => 1,
   });
+
+  tasksResource = httpResource<JsonServerPage<Task>>(() => ({
+    url: `${this.apiUrl}/tasks`,
+    params: {
+      ...(this.query() && { "title:contains": this.query() }),
+      ...(this.selectedStatus() !== "all" && { status: this.selectedStatus() }),
+      _sort: this.sortDirection() === "asc" ? "title" : "-title",
+      _page: this.page(),
+      _per_page: 5,
+    },
+  }));
+
+  tasks = computed(() => this.tasksResource.value()?.data ?? []);
+  pages = computed(() => this.tasksResource.value()?.pages ?? 1);
 
   stats = computed(() => {
     const allTasks = this.taskService.tasks();
@@ -65,22 +73,12 @@ export class TasksPage implements OnInit {
     };
   });
 
-  sortedTasks = computed(() => {
-    const dir = this.sortDirection();
-    return [...this.filteredTasks()].sort((a, b) =>
-      dir === "asc"
-        ? a.title.localeCompare(b.title)
-        : b.title.localeCompare(a.title),
-    );
-  });
-
   ngOnInit() {
     this.taskService.loadTasks();
   }
 
   onSearchInput(search: string) {
-    // this.searchInput.set(search);
-    this.searchInput$.next(search);
+    this.searchInput$.next(search.trim());
   }
 
   toggleSortDirection() {
@@ -93,11 +91,13 @@ export class TasksPage implements OnInit {
       "in-progress": "done",
       done: "pending",
     };
-    const task = this.taskService.tasks().find((t) => t.id === taskId);
+    const task = this.tasks().find((t) => t.id === taskId);
     if (!task) {
       return;
     }
-    this.taskService.updateTask(taskId, { ...task, status: next[task.status] });
+    this.taskService
+        .updateTask(taskId, { ...task, status: next[task.status] })
+        .subscribe(() => this.tasksResource.reload());
   }
 
   onEdit(id: string) {
@@ -105,7 +105,7 @@ export class TasksPage implements OnInit {
   }
 
   onDelete(id: string) {
-    this.taskService.deleteTask(id);
+    this.taskService.deleteTask(id).subscribe(() => this.tasksResource.reload());
   }
 
   onDetails(id: string) {
