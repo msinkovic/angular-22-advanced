@@ -5,13 +5,22 @@
     </button>
     <button class="details-btn" (click)="detailsClicked.emit(task().id)">Detalji</button>
 
-    <div class="actions-menu" appClickOutside (clickOutside)="menuOpen.set(false)">
-        <button class="edit-btn" (click)="menuOpen.set(!menuOpen())">Akcije ▾</button>
-        @if (menuOpen()) {
-            <div class="dropdown">
-                <button class="edit-btn" (click)="edit()">Uredi</button>
-                <button class="delete-btn" (click)="remove()">Obriši</button>
-            </div>
-        }
-    </div>
+    <button class="edit-btn" #origin ngMenuTrigger #trigger="ngMenuTrigger" [menu]="actions()">
+        Akcije ▾
+    </button>
+
+    <ng-template
+            [cdkConnectedOverlayOpen]="trigger.expanded()"
+            [cdkConnectedOverlay]="{ origin, usePopover: 'inline' }"
+            cdkAttachPopoverAsChild
+    >
+        <div ngMenu #actions="ngMenu" class="task-menu" (itemSelected)="onSelect($event)">
+            <ng-template ngMenuContent>
+                <button ngMenuItem value="edit">Uredi</button>
+                @if (canDelete()) {
+                    <button ngMenuItem value="delete">Obriši</button>
+                }
+            </ng-template>
+        </div>
+    </ng-template>
 </div>

@@ -119,3 +119,12 @@ button {
   flex-direction: column;
   padding: 6px;
 }
+
+.task-menu {
+  flex-direction: column;
+  padding: 6px;
+}
+
+[ngMenuItem]:focus {
+  outline: 2px solid var(--color-primary);
+}
