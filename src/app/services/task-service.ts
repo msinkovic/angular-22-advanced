@@ -27,6 +27,10 @@ export class TaskService {
     })
   }
 
+  getTask(id: string): Observable<Task> {
+    return this.http.get<Task>(`${this.baseUrl}/${id}`);
+  }
+
   createTask(data: Partial<Task>): Observable<Task> {
     data.assignee = data.assignee || (this.userService.currentUser()?.name ?? "Nepoznato");
     return this.http.post<Task>(this.baseUrl, data).pipe(

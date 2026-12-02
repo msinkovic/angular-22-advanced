@@ -17,11 +17,5 @@ import { TaskService } from "../../../services/task-service";
   styleUrl: "./task-details.css",
 })
 export class TaskDetails {
-  id = input.required<string>();
-
-  private readonly taskService = inject(TaskService);
-
-  task = computed<Task | undefined>(() =>
-    this.taskService.tasks().find((t) => t.id === this.id()),
-  );
+  task = input.required<Task>();
 }
