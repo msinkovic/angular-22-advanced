@@ -1,15 +1,20 @@
-import {ApplicationConfig, InjectionToken, provideBrowserGlobalErrorListeners} from '@angular/core';
-import {provideRouter, withComponentInputBinding} from '@angular/router';
+import {
+  ApplicationConfig,
+  InjectionToken,
+  provideBrowserGlobalErrorListeners,
+} from "@angular/core";
+import { provideRouter, withComponentInputBinding } from "@angular/router";
 
-import { routes } from './app.routes';
-import {provideHttpClient, withInterceptors} from '@angular/common/http';
-import {environment} from '../environments/environment';
-import {loggingInterceptor} from "./interceptors/logging-interceptor";
-import {authInterceptor} from "./interceptors/auth-interceptor";
-import {errorInterceptor} from "./interceptors/error-interceptor";
+import { routes } from "./app.routes";
+import { provideHttpClient, withInterceptors } from "@angular/common/http";
+import { environment } from "../environments/environment";
+import { loggingInterceptor } from "./interceptors/logging-interceptor";
+import { authInterceptor } from "./interceptors/auth-interceptor";
+import { errorInterceptor } from "./interceptors/error-interceptor";
+import { provideClientHydration } from "@angular/platform-browser";
 
-export const API_URL = new InjectionToken('API_URL');
-export const APP_VERSION = new InjectionToken('APP_VERSION');
+export const API_URL = new InjectionToken("API_URL");
+export const APP_VERSION = new InjectionToken("APP_VERSION");
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -17,16 +22,15 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes, withComponentInputBinding()),
     {
       provide: API_URL,
-      useValue: environment.apiUrl
+      useValue: environment.apiUrl,
     },
     {
       provide: APP_VERSION,
-      useValue: '1.0.0'
+      useValue: "1.0.0",
     },
-    provideHttpClient(withInterceptors([
-        loggingInterceptor,
-        errorInterceptor,
-        authInterceptor
-    ]))
-  ]
+    provideHttpClient(
+      withInterceptors([loggingInterceptor, errorInterceptor, authInterceptor]),
+    ),
+    provideClientHydration(),
+  ],
 };
