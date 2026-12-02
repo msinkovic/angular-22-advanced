@@ -27,13 +27,22 @@
     @if (tasksResource.isLoading()) {
         <p>Učitavanje…</p>
     }
-    <app-task-list
-            [tasks]="tasks()"
-            (statusToggled)="toggleStatus($event)"
-            (editClicked)="onEdit($event)"
-            (deleteClicked)="onDelete($event)"
-            (detailsClicked)="onDetails($event)"
-    ></app-task-list>
+
+    @defer (on viewport) {
+        <app-task-list
+                [tasks]="tasks()"
+                (statusToggled)="toggleStatus($event)"
+                (editClicked)="onEdit($event)"
+                (deleteClicked)="onDelete($event)"
+                (detailsClicked)="onDetails($event)"
+        ></app-task-list>
+    } @placeholder {
+        <div class="list-placeholder" style="min-height: 240px">Ucitavanje,,,,</div>
+    } @loading (after 100ms; minimum 300ms) {
+        <p style="min-height: 240px">Učitavanje liste…</p>
+    } @error {
+        <p>Lista se nije mogla učitati.</p>
+    }
 
     <div class="pager">
         <button (click)="page.set(page() - 1)" [disabled]="page() <= 1">‹</button>
