@@ -15,6 +15,7 @@ import {catchError, debounceTime, distinctUntilChanged, map, of, startWith, Subj
 import {toSignal} from "@angular/core/rxjs-interop";
 import {API_URL} from "../../../app.config";
 import {httpResource} from "@angular/common/http";
+import {TranslocoDirective} from "@jsverse/transloco";
 
 interface JsonServerPage<T> {
   items: number;
@@ -25,7 +26,7 @@ interface JsonServerPage<T> {
 
 @Component({
   selector: "app-tasks-page",
-  imports: [TaskFilter, TaskList, RouterLink],
+  imports: [TaskFilter, TaskList, RouterLink, TranslocoDirective],
   templateUrl: "./tasks-page.html", styleUrl: "./tasks-page.css",
   changeDetection: ChangeDetectionStrategy.Eager
 })

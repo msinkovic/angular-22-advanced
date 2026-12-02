@@ -8,10 +8,11 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
 import { UserService } from "./services/user-service";
 import { APP_VERSION } from "./app.config";
 import {NotificationService} from "./services/notification";
+import {LanguageSwitcher} from "./features/language-switcher/language-switcher";
 
 @Component({
   selector: "app-root",
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, LanguageSwitcher],
   templateUrl: "./app.html",
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: "./app.css",

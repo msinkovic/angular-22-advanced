@@ -1,5 +1,6 @@
 <header>
-  @if (userService.currentUser()) {
+    <app-language-switcher />
+    @if (userService.currentUser()) {
     <span>Korisnik: {{ userService.currentUser()!.name }}</span>
     <button (click)="userService.logout()">Odjava</button>
   } @else {
